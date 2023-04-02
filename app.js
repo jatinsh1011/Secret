@@ -64,7 +64,7 @@ passport.use(
       passReqToCallback: true,
     },
     function (request, accessToken, refreshToken, profile, done) {
-      console.log(profile);
+      
       User.findOrCreate(
         { googleId: profile.id, username: profile.name.givenName },
         function (err, user) {
